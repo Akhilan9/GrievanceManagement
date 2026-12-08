@@ -1,0 +1,79 @@
+
+<template>
+    <lightning-card title="Grievance Management Dashboard"
+                    icon-name="standard:dashboard">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Statistics Cards -->
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="stat-card total">
+                        <p>Total Grievances</p>
+                        <h1>{totalGrievances}</h1>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="stat-card open">
+                        <p>Open Grievances</p>
+                        <h1>{openGrievances}</h1>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="stat-card resolved">
+                        <p>Resolved Grievances</p>
+                        <h1>{resolvedGrievances}</h1>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Refresh Button -->
+            <div class="slds-m-top_large slds-m-bottom_medium">
+                <lightning-button
+                    label="Refresh Dashboard"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <!-- Loading -->
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading dashboard">
+                </lightning-spinner>
+            </template>
+
+            <!-- Error -->
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-bottom_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- Recent Grievances -->
+            <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                Recent Grievances
+            </h2>
+
+            <template if:true={hasRecords}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={grievances}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+            <template if:false={hasRecords}>
+                <template if:false={isLoading}>
+                    <p>No grievance records found.</p>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
